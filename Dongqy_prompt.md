@@ -70,3 +70,116 @@
 创建技能 skill：提交到 GitHub，将本项目提交 commit 并 push 到 `https://github.com/7qiy/-.git`，使用已设置公钥。
 
 ---
+
+### 2026-11-23 10:30 | DeepSeek-V4.1-Flash
+
+创建AI聊天页面。
+Api-key：sk-****（密钥已写入 backend/.env，此处脱敏）
+curl --request POST \
+  --url `https://api.siliconflow.cn/v1/chat/completions` \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "你是一个有用的助手"},
+      {"role": "user", "content": "你好，请介绍一下你自己"}
+    ]
+  }'
+
+---
+
+### 2026-11-23 13:45 | DeepSeek-V4.1-Flash
+
+创建AI聊天页面。
+Model ID：qiniu/conatus-free
+Api-key：sk-****（已写入 backend/.env，不在记录中明文保存）
+OpenAI BaseURL：`https://api.qnaigc.com/v1`，在控制台里输出发送给大模型的数据和从大模型接收到的数据。
+
+---
+
+### 2026-11-23 14:05 | DeepSeek-V4.1-Flash
+
+四）使用七牛api-key完成在线客服：
+创建AI聊天页面。
+Model ID：qiniu/conatus-free
+Api-key：sk-****（已写入 backend/.env，不在记录中明文保存）
+OpenAI BaseURL：`https://api.qnaigc.com/v1`，在控制台里输出发送给大模型的数据和从大模型接收到的数据。
+
+---
+
+### 2026-11-23 14:25 | DeepSeek-V4.1-Flash
+
+完成知识库文件上传功能，构建2个知识库文件，完成基于知识库的问答，支持doc和docx，ppt，完成知识库管理（RAG）：基于本地文件（如 PDF/TXT）上传、解析，构建专属自动客服或问答系统，包括知识库文件上传模块。在控制台输出发送给大模型的数据和接受自大模型的数据。
+
+---
+
+### 2026-11-23 14:45 | DeepSeek-V4.1-Flash
+
+先写这个
+1、浏览器的聊天界面（至少3轮对话，看得出上下文）
+2、浏览器（F12/检查）：控制台打印 显示发送+接收数据
+
+---
+
+### 2026-11-23 15:05 | DeepSeek-V4.1-Flash
+
+你帮我
+
+（执行3轮对话演示、截图留存，并为429限流增加前端自动退避重试）
+
+---
+
+### 2026-11-23 15:30 | DeepSeek-V4.1-Flash
+
+（上传《LLM应用设计-实验指导书.docx》）按实验指导书补齐项目：.env 变量名改为 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL；新增 /api/ai/chat 路由（保留 /api/chat）；完善 README（环境要求、启动步骤、配置项、功能清单、接口一览）。
+
+---
+
+### 2026-11-23 15:30 | DeepSeek-V4.1-Flash
+
+好的，先确认 MySQL 环境
+
+---
+
+### 2026-11-23 15:30 | DeepSeek-V4.1-Flash
+
+按方案 2 执行，加上会话列表和历史回放功能
+
+（实现 MySQL 数据层：DongSession 会话表、DongMessage 消息表、DongKnowledgeDoc 知识库文档表，各插入不少于 8 条测试数据；对话落库、会话列表、重命名、删除、历史回放接口与聊天页侧边栏）
+
+---
+
+### 2026-11-23 16:00 | DeepSeek-V4.1-Flash
+
+（上传《LLM应用设计-项目报告.doc》模板）按模板填写项目报告：项目需求与实现、项目功能概述、AI 工具、大模型及版本、实现截图、提示词与返回信息测试、项目总结与提示词优化说明。
+
+---
+
+### 2026-11-25 10:20 | DeepSeek-V4.1-Flash
+
+你写报告
+
+（补齐报告所需的页面与控制台截图；qiniu/conatus-free 全局限流，改用同一 Key 下可用的 deepseek/deepseek-v4.1-flash 并重新演示、截图、写入报告）
+
+---
+
+### 2026-11-25 11:05 | DeepSeek-V4.1-Flash
+
+报告要截的至少4张图
+1、浏览器的聊天界面（至少3轮对话，看得出上下文）
+2、后端终端：【发给大模型】+【模型返回】两行
+3、浏览器（F12/检查） :控制台打印 显示发送+接收数据
+4、数据库表内容
+
+（在可见 PowerShell 窗口启动后端，真实发送对话后截取终端两段 JSON；用 mysql 查询三张表并截图；全部插入报告，图序重排为 1-8）
+
+---
+
+### 2026-11-30 10:30 | DeepSeek-V4.1-Flash
+
+你全部都做了
+
+（按《高级网页设计I 三级项目实验指导书》补齐：DongCategory/DongUser/DongGoods 三表 + 测试数据；商品列表/详情/搜索/分类 前台接口；用户注册/登录/个人中心接口；后台商品/分类/用户三实体 CRUD + 分页搜索 + 仪表盘统计接口；前端新增 list/detail/login/register/profile/search/admin 七个页面 + DongCommon.css/DongCommon.js 共用样式脚本 + 本地 echarts.min.js）
+
+---

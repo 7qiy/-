@@ -1,0 +1,344 @@
+/*
+ * 姓名：董琦媛 | 学号：24001010728 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 全站共用样式：顶部导航、页脚、卡片、表单、按钮、分页
+ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f7f7f9;
+  color: #222;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ========== 顶部导航 ========== */
+.DongTopbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.DongTopbarInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.DongLogo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ff5a1f;
+}
+.DongLogo span { color: #222; font-weight: 400; font-size: 14px; margin-left: 6px; }
+.DongNav { display: flex; gap: 18px; flex: 1; }
+.DongNav a {
+  font-size: 14px;
+  color: #555;
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.DongNav a:hover, .DongNav a.DongActive { color: #ff5a1f; border-bottom-color: #ff5a1f; }
+
+.DongSearchBox {
+  display: flex;
+  align-items: center;
+  background: #f2f3f5;
+  border-radius: 18px;
+  padding: 0 12px;
+  height: 34px;
+}
+.DongSearchBox input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 160px;
+  font-size: 13px;
+}
+.DongSearchBox button {
+  border: none;
+  background: transparent;
+  color: #ff5a1f;
+  font-size: 13px;
+}
+
+.DongTopUser { font-size: 13px; color: #555; display: flex; gap: 10px; align-items: center; }
+.DongTopUser a { color: #ff5a1f; }
+
+/* ========== 主体容器 ========== */
+.DongContainer { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+.DongPageTitle { font-size: 20px; margin-bottom: 16px; font-weight: 600; }
+
+/* ========== 商品卡片 ========== */
+.DongGoodsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.DongGoodsCard {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.DongGoodsCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.DongGoodsImg {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #ffe8d6, #ffd0b0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #ff5a1f;
+}
+.DongGoodsBody { padding: 10px 12px; }
+.DongGoodsTitle {
+  font-size: 14px;
+  line-height: 1.4;
+  height: 40px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 6px;
+}
+.DongGoodsPrice { color: #ff5a1f; font-size: 18px; font-weight: 700; }
+.DongGoodsPrice small { font-size: 12px; color: #999; text-decoration: line-through; font-weight: 400; margin-left: 6px; }
+.DongGoodsMeta { font-size: 12px; color: #999; margin-top: 4px; display: flex; justify-content: space-between; }
+
+/* ========== 分类 tab ========== */
+.DongCategoryTabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.DongCategoryTab {
+  padding: 6px 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #ddd;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.DongCategoryTab.DongActive, .DongCategoryTab:hover {
+  background: #ff5a1f;
+  color: #fff;
+  border-color: #ff5a1f;
+}
+
+/* ========== 分页 ========== */
+.DongPagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+.DongPagination button {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.DongPagination button.DongActive { background: #ff5a1f; color: #fff; border-color: #ff5a1f; }
+.DongPagination button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ========== 表单 ========== */
+.DongFormCard {
+  max-width: 420px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.DongFormCard h2 { text-align: center; margin-bottom: 20px; font-size: 22px; }
+.DongFormGroup { margin-bottom: 16px; }
+.DongFormGroup label { display: block; font-size: 13px; color: #666; margin-bottom: 6px; }
+.DongFormGroup input, .DongFormGroup select, .DongFormGroup textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.DongFormGroup input:focus { border-color: #ff5a1f; }
+.DongFormError { color: #e74c3c; font-size: 12px; margin-top: 4px; min-height: 16px; }
+.DongFormBtn {
+  width: 100%;
+  padding: 12px;
+  background: #ff5a1f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: background 0.25s;
+}
+.DongFormBtn:hover { background: #e04e15; }
+.DongFormLink { text-align: center; margin-top: 12px; font-size: 13px; color: #666; }
+.DongFormLink a { color: #ff5a1f; }
+
+/* ========== 后台 ========== */
+.DongAdminWrap { display: flex; min-height: calc(100vh - 56px); }
+.DongAdminSide {
+  width: 200px;
+  background: #222;
+  color: #ddd;
+  padding: 20px 0;
+}
+.DongAdminSide a {
+  display: block;
+  padding: 12px 20px;
+  font-size: 14px;
+  transition: background 0.25s;
+}
+.DongAdminSide a:hover, .DongAdminSide a.DongActive { background: #ff5a1f; color: #fff; }
+.DongAdminMain { flex: 1; padding: 20px; background: #f7f7f9; }
+.DongStatRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.DongStatCard {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+.DongStatCard h3 { font-size: 14px; color: #888; font-weight: 400; }
+.DongStatCard p { font-size: 28px; color: #ff5a1f; font-weight: 700; margin-top: 6px; }
+.DongChartRow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.DongChartBox { background: #fff; padding: 16px; border-radius: 10px; height: 320px; }
+
+.DongTable { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+.DongTable th, .DongTable td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 13px; text-align: left; }
+.DongTable th { background: #fafafa; color: #666; font-weight: 500; }
+.DongTable tr:hover { background: #fff8f3; }
+.DongBtn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-right: 4px;
+}
+.DongBtnPrimary { background: #ff5a1f; color: #fff; }
+.DongBtnDanger { background: #e74c3c; color: #fff; }
+.DongBtnGhost { background: #f0f0f0; color: #555; }
+.DongTableToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.DongTableToolbar input {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+}
+
+/* ========== 详情页 ========== */
+.DongDetailWrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: #fff; padding: 30px; border-radius: 12px; }
+.DongDetailImg {
+  background: linear-gradient(135deg, #ffe8d6, #ffd0b0);
+  border-radius: 10px;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  color: #ff5a1f;
+}
+.DongDetailTitle { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.DongDetailPrice { color: #ff5a1f; font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+.DongDetailMeta { color: #888; font-size: 13px; margin: 8px 0; }
+.DongDetailDesc { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f0f0f0; font-size: 14px; color: #444; }
+.DongRelated { margin-top: 30px; }
+.DongRelated h3 { font-size: 16px; margin-bottom: 12px; }
+
+/* ========== 页脚 ========== */
+.DongFooter {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #999;
+  border-top: 1px solid #eee;
+  margin-top: 40px;
+  background: #fff;
+}
+
+/* ========== 动画 ========== */
+@keyframes DongFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.DongAnimateFadeIn { animation: DongFadeIn 0.4s ease both; }
+
+/* ========== 轮播图 ========== */
+.DongCarousel {
+  position: relative;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.DongCarouselSlide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.DongCarouselSlide.DongActive { opacity: 1; }
+.DongSlide1 { background: linear-gradient(135deg, #ff5a1f, #ff9a5f); }
+.DongSlide2 { background: linear-gradient(135deg, #4a90e2, #7bb8ff); }
+.DongSlide3 { background: linear-gradient(135deg, #2ecc71, #7bed9f); }
+.DongCarouselText { color: #fff; text-align: center; }
+.DongCarouselText h2 { font-size: 28px; margin-bottom: 8px; }
+.DongCarouselText p { font-size: 14px; opacity: 0.9; }
+.DongCarouselDots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.DongCarouselDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.DongCarouselDot.DongActive { background: #fff; width: 20px; border-radius: 4px; }
+
+/* ========== 响应式（PC 端为主，窄屏自动收缩） ========== */
+@media (max-width: 900px) {
+  .DongNav { display: none; }
+  .DongDetailWrap { grid-template-columns: 1fr; }
+  .DongAdminWrap { flex-direction: column; }
+  .DongAdminSide { width: 100%; display: flex; padding: 0; overflow-x: auto; }
+  .DongAdminSide a { white-space: nowrap; }
+  .DongStatRow, .DongChartRow { grid-template-columns: 1fr; }
+}

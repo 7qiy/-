@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- 姓名：董琦媛 | 学号：24001010728 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="闲鱼二手交易平台知识库管理与问答 - 董琦媛 24001010728">
+  <title>知识库管理 | 闲鱼二手交易平台</title>
+  <link rel="stylesheet" href="css/DongKnowledge.css">
+</head>
+
+<body>
+  <div class="DongKbGlow DongKbGlowGold" aria-hidden="true"></div>
+  <div class="DongKbGlow DongKbGlowBlue" aria-hidden="true"></div>
+
+  <main class="DongKbMain">
+    <header class="DongKbHeader">
+      <a class="DongKbBack" href="index.html">&#8592; 返回首页</a>
+      <div class="DongKbTitleWrap">
+        <h1 class="DongKbTitle">知识库管理</h1>
+        <p class="DongKbSubtitle">上传文档构建专属客服 · 基于本地资料问答（RAG）</p>
+      </div>
+    </header>
+
+    <div class="DongKbGrid">
+      <!-- 左侧：文件上传与管理 -->
+      <section class="DongKbPanel" aria-label="知识库文件管理">
+        <h2 class="DongKbPanelTitle">知识库文件</h2>
+
+        <label class="DongKbUploader" id="DongKbUploader">
+          <input type="file" id="DongKbFileInput" class="DongKbFileInput"
+            accept=".doc,.docx,.ppt,.pptx,.pdf,.txt,.md" multiple>
+          <span class="DongKbUploadIcon">&#8681;</span>
+          <span class="DongKbUploadText">点击选择或拖拽文件到此处</span>
+          <span class="DongKbUploadHint">支持 doc / docx / pptx / pdf / txt / md，单个文件不超过 20MB</span>
+        </label>
+
+        <p class="DongKbUploadStatus" id="DongKbUploadStatus"></p>
+
+        <ul class="DongKbFileList" id="DongKbFileList"></ul>
+        <p class="DongKbEmpty" id="DongKbEmpty">暂无知识库文件</p>
+      </section>
+
+      <!-- 右侧：知识库问答 -->
+      <section class="DongKbPanel DongKbChatPanel" aria-label="知识库问答">
+        <h2 class="DongKbPanelTitle">知识库问答</h2>
+
+        <div class="DongKbMessages" id="DongKbMessages" aria-live="polite"></div>
+
+        <div class="DongKbStatus" id="DongKbStatus"></div>
+
+        <form class="DongKbAskForm" id="DongKbAskForm">
+          <textarea class="DongKbAskInput" id="DongKbAskInput" rows="1"
+            placeholder="例如：卖家一直不发货怎么办？"></textarea>
+          <button class="DongKbAskSend" id="DongKbAskSend" type="submit">提问</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/DongKnowledge.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- 姓名：董琦媛 | 学号：24001010728 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 | 闲鱼二手交易平台</title>
+  <link rel="stylesheet" href="css/DongCommon.css">
+</head>
+
+<body>
+  <div id="DongTopbar"></div>
+
+  <main class="DongContainer">
+    <form class="DongFormCard" id="DongRegisterForm" novalidate>
+      <h2>用户注册</h2>
+      <div class="DongFormGroup">
+        <label>用户名（3-20 位字母数字）</label>
+        <input type="text" id="DongUsername" placeholder="请输入用户名">
+        <div class="DongFormError" id="DongUsernameErr"></div>
+      </div>
+      <div class="DongFormGroup">
+        <label>昵称</label>
+        <input type="text" id="DongNickname" placeholder="请输入昵称">
+        <div class="DongFormError" id="DongNicknameErr"></div>
+      </div>
+      <div class="DongFormGroup">
+        <label>手机号（选填）</label>
+        <input type="text" id="DongPhone" placeholder="请输入手机号">
+        <div class="DongFormError" id="DongPhoneErr"></div>
+      </div>
+      <div class="DongFormGroup">
+        <label>密码（至少 6 位）</label>
+        <input type="password" id="DongPassword" placeholder="请输入密码">
+        <div class="DongFormError" id="DongPasswordErr"></div>
+      </div>
+      <button type="submit" class="DongFormBtn">注 册</button>
+      <p class="DongFormLink">已有账号？<a href="login.html">直接登录</a></p>
+    </form>
+  </main>
+
+  <footer id="DongFooter"></footer>
+
+  <script src="js/DongCommon.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const DongForm = document.getElementById('DongRegisterForm');
+
+      DongForm.addEventListener('submit', async function (DongE) {
+        DongE.preventDefault();
+
+        const DongGet = function (DongId) { return document.getElementById(DongId); };
+        const DongErr = function (DongId) { return document.getElementById(DongId + 'Err'); };
+
+        ['DongUsername', 'DongNickname', 'DongPhone', 'DongPassword'].forEach(function (DongId) {
+          DongErr(DongId).textContent = '';
+        });
+
+        const DongUsername = DongGet('DongUsername').value.trim();
+        const DongNickname = DongGet('DongNickname').value.trim();
+        const DongPhone = DongGet('DongPhone').value.trim();
+        const DongPassword = DongGet('DongPassword').value;
+
+        let DongValid = true;
+        if (!/^[a-zA-Z0-9_]{3,20}$/.test(DongUsername)) {
+          DongErr('DongUsername').textContent = '用户名需为 3-20 位字母、数字或下划线';
+          DongValid = false;
+        }
+        if (!DongNickname) {
+          DongErr('DongNickname').textContent = '请输入昵称';
+          DongValid = false;
+        }
+        if (DongPhone && !/^1[3-9]\d{9}$/.test(DongPhone)) {
+          DongErr('DongPhone').textContent = '手机号格式不正确';
+          DongValid = false;
+        }
+        if (DongPassword.length < 6) {
+          DongErr('DongPassword').textContent = '密码至少 6 位';
+          DongValid = false;
+        }
+        if (!DongValid) return;
+
+        console.log('[DongRegister] 发送注册请求：', { DongUsername: DongUsername, DongNickname: DongNickname });
+
+        const DongResult = await window.DongCommon.DongFetch('/api/user/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            DongUsername: DongUsername,
+            DongNickname: DongNickname,
+            DongPhone: DongPhone || null,
+            DongPassword: DongPassword,
+          }),
+        });
+
+        console.log('[DongRegister] 注册返回：', DongResult);
+
+        if (DongResult.code === 0) {
+          alert('注册成功，请登录');
+          location.href = 'login.html';
+        } else {
+          alert(DongResult.msg);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

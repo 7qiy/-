@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- 姓名：董琦媛 | 学号：24001010728 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索结果 | 闲鱼二手交易平台</title>
+  <link rel="stylesheet" href="css/DongCommon.css">
+</head>
+
+<body>
+  <div id="DongTopbar"></div>
+
+  <main class="DongContainer">
+    <h1 class="DongPageTitle" id="DongSearchTitle">搜索结果</h1>
+    <div class="DongGoodsGrid" id="DongSearchGrid">
+      <p style="grid-column:1/-1;text-align:center;color:#999;">输入关键词开始搜索…</p>
+    </div>
+    <div class="DongPagination" id="DongSearchPagination"></div>
+  </main>
+
+  <footer id="DongFooter"></footer>
+
+  <script src="js/DongCommon.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      const DongParams = new URLSearchParams(location.search);
+      let DongKw = DongParams.get('kw') || '';
+      let DongPage = 1;
+      const DongSize = 8;
+
+      const DongTitleEl = document.getElementById('DongSearchTitle');
+      const DongGridEl = document.getElementById('DongSearchGrid');
+      const DongPageEl = document.getElementById('DongSearchPagination');
+
+      const DongEmojiMap = {
+        '手机数码': '📱', '电脑办公': '💻', '服装鞋包': '👟', '家居家电': '🏠',
+        '图书文具': '📚', '运动户外': '🏃', '美妆护肤': '💄', '母婴玩具': '🧸',
+      };
+
+      async function DongDoSearch() {
+        DongTitleEl.textContent = '搜索：' + DongKw;
+
+        const DongResult = await window.DongCommon.DongFetch(
+          '/api/goods/search?kw=' + encodeURIComponent(DongKw) + '&page=' + DongPage + '&size=' + DongSize
+        );
+        console.log('[DongSearch] 返回：', DongResult);
+
+        if (DongResult.code !== 0) {
+          DongGridEl.innerHTML = '<p style="grid-column:1/-1;color:#e74c3c;">' + DongResult.msg + '</p>';
+          return;
+        }
+
+        const DongList = DongResult.data.DongList;
+        if (DongList.length === 0) {
+          DongGridEl.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#999;">没有找到「' + DongKw + '」相关的商品</p>';
+          DongPageEl.innerHTML = '';
+          return;
+        }
+
+        DongGridEl.innerHTML = DongList.map(function (DongG) {
+          return (
+            '<div class="DongGoodsCard DongAnimateFadeIn" onclick="location.href=\'detail.html?id=' + DongG.DongId + '\'">' +
+              '<div class="DongGoodsImg">' + (DongEmojiMap[DongG.DongCategoryName] || '📦') + '</div>' +
+              '<div class="DongGoodsBody">' +
+                '<div class="DongGoodsTitle">' + DongG.DongTitle + '</div>' +
+                '<div class="DongGoodsPrice">¥' + DongG.DongPrice + '</div>' +
+                '<div class="DongGoodsMeta"><span>' + DongG.DongCondition + '</span><span>' + (DongG.DongLocation || '') + '</span></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const DongTotalPages = Math.ceil(DongResult.data.DongTotal / DongSize);
+        let DongHtml = '<button ' + (DongPage === 1 ? 'disabled' : '') + ' data-page="' + (DongPage - 1) + '">上一页</button>';
+        for (let DongI = 1; DongI <= DongTotalPages; DongI++) {
+          DongHtml += '<button class="' + (DongI === DongPage ? 'DongActive' : '') + '" data-page="' + DongI + '">' + DongI + '</button>';
+        }
+        DongHtml += '<button ' + (DongPage === DongTotalPages ? 'disabled' : '') + ' data-page="' + (DongPage + 1) + '">下一页</button>';
+        DongPageEl.innerHTML = DongHtml;
+
+        DongPageEl.querySelectorAll('button').forEach(function (DongBtn) {
+          DongBtn.addEventListener('click', function () {
+            const DongP = parseInt(DongBtn.getAttribute('data-page'));
+            if (DongP >= 1 && DongP <= DongTotalPages) {
+              DongPage = DongP;
+              DongDoSearch();
+            }
+          });
+        });
+      }
+
+      if (DongKw) {
+        DongDoSearch();
+      }
+    })();
+  </script>
+</body>
+
+</html>

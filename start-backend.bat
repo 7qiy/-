@@ -1,6 +1,6 @@
 @echo off
-REM ÐÕÃû£º¶­çùæÂ | Ñ§ºÅ£º24001010728 | Ê±¼ä£º2026-11-19 | ´óÄ£ÐÍ£ºDeepSeek-V4.1-Flash
-REM Ò»¼üÆô¶¯ºó¶Ë·þÎñ£¨¶Ë¿Ú 8728£©£¬Æô¶¯ºóä¯ÀÀÆ÷·ÃÎÊ http://localhost:8728
+REM ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ | Ñ§ï¿½Å£ï¿½24001010728 | Ê±ï¿½ä£º2026-11-19 | ï¿½ï¿½Ä£ï¿½Í£ï¿½DeepSeek-V4.1-Flash
+REM Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ñ£¨¶Ë¿ï¿½ 8728ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ http://localhost:8728
 title DongXianyu Backend 8728
 
 cd /d "%~dp0backend"
@@ -8,13 +8,13 @@ cd /d "%~dp0backend"
 if not exist "node_modules" call npm install
 if not exist ".env" goto :DongNoEnv
 
-echo [Æô¶¯] ºó¶Ë·þÎñ£ºhttp://localhost:8728
+echo [ï¿½ï¿½ï¿½ï¿½] ï¿½ï¿½Ë·ï¿½ï¿½ï¿½http://localhost:8728
 node server.js
-echo [ÌáÊ¾] ·þÎñÒÑÍ£Ö¹¡£
+echo [ï¿½ï¿½Ê¾] ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£Ö¹ï¿½ï¿½
 pause
 exit /b 0
 
 :DongNoEnv
-echo [´íÎó] È±ÉÙ backend\.env ÎÄ¼þ£¬ÇëÏÈÅäÖÃÊý¾Ý¿âÆ¾¾Ý¡£
+echo [ï¿½ï¿½ï¿½ï¿½] È±ï¿½ï¿½ backend\.env ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½Æ¾ï¿½Ý¡ï¿½
 pause
 exit /b 1

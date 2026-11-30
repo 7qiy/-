@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- 姓名：董琦媛 | 学号：24001010728 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | 闲鱼二手交易平台</title>
+  <link rel="stylesheet" href="css/DongCommon.css">
+</head>
+
+<body>
+  <div id="DongTopbar"></div>
+
+  <main class="DongContainer">
+    <form class="DongFormCard" id="DongLoginForm" novalidate>
+      <h2>用户登录</h2>
+      <div class="DongFormGroup">
+        <label>用户名</label>
+        <input type="text" id="DongUsername" placeholder="请输入用户名">
+        <div class="DongFormError" id="DongUsernameErr"></div>
+      </div>
+      <div class="DongFormGroup">
+        <label>密码</label>
+        <input type="password" id="DongPassword" placeholder="请输入密码">
+        <div class="DongFormError" id="DongPasswordErr"></div>
+      </div>
+      <button type="submit" class="DongFormBtn">登 录</button>
+      <p class="DongFormLink">还没有账号？<a href="register.html">立即注册</a></p>
+      <p class="DongFormLink" style="color:#999;">测试账号：dongqiuyuan / 123456</p>
+    </form>
+  </main>
+
+  <footer id="DongFooter"></footer>
+
+  <script src="js/DongCommon.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const DongForm = document.getElementById('DongLoginForm');
+      const DongUsernameEl = document.getElementById('DongUsername');
+      const DongPasswordEl = document.getElementById('DongPassword');
+      const DongUsernameErr = document.getElementById('DongUsernameErr');
+      const DongPasswordErr = document.getElementById('DongPasswordErr');
+
+      DongForm.addEventListener('submit', async function (DongE) {
+        DongE.preventDefault();
+        DongUsernameErr.textContent = '';
+        DongPasswordErr.textContent = '';
+
+        const DongUsername = DongUsernameEl.value.trim();
+        const DongPassword = DongPasswordEl.value;
+
+        if (!DongUsername) { DongUsernameErr.textContent = '请输入用户名'; return; }
+        if (!DongPassword) { DongPasswordErr.textContent = '请输入密码'; return; }
+
+        console.log('[DongLogin] 发送登录请求：', { DongUsername: DongUsername });
+
+        const DongResult = await window.DongCommon.DongFetch('/api/user/login', {
+          method: 'POST',
+          body: JSON.stringify({ DongUsername: DongUsername, DongPassword: DongPassword }),
+        });
+
+        console.log('[DongLogin] 登录返回：', DongResult);
+
+        if (DongResult.code === 0) {
+          localStorage.setItem('DongToken', DongResult.data.DongToken);
+          localStorage.setItem('DongUser', JSON.stringify(DongResult.data.DongUser));
+          alert('登录成功，欢迎 ' + DongResult.data.DongUser.DongNickname);
+          location.href = 'index.html';
+        } else {
+          alert(DongResult.msg);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

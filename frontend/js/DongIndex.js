@@ -14,10 +14,80 @@
       DongPageDesc: '项目首页：展示项目信息、个人信息与全部页面入口',
       DongPageState: '已完成',
     },
+    {
+      DongPageName: '商品列表',
+      DongPageFile: 'list.html',
+      DongPageDesc: '分类筛选、卡片列表、分页浏览全部闲置商品',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '商品详情',
+      DongPageFile: 'detail.html?id=1',
+      DongPageDesc: 'URL 传参加载商品详情，含相关推荐',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '搜索结果',
+      DongPageFile: 'search.html?kw=iPhone',
+      DongPageDesc: '关键词搜索闲置商品',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '用户登录',
+      DongPageFile: 'login.html',
+      DongPageDesc: '用户名密码登录，token 保持登录态',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '用户注册',
+      DongPageFile: 'register.html',
+      DongPageDesc: '注册新账号，含表单校验',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '个人中心',
+      DongPageFile: 'profile.html',
+      DongPageDesc: '查看个人信息、发布商品数',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '后台管理',
+      DongPageFile: 'admin.html',
+      DongPageDesc: '商品/分类/用户三实体管理，ECharts 仪表盘',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '在线客服',
+      DongPageFile: 'chat.html',
+      DongPageDesc: '基于七牛云大模型的智能在线客服，解答交易与售后问题',
+      DongPageState: '已完成',
+    },
+    {
+      DongPageName: '知识库管理',
+      DongPageFile: 'knowledge.html',
+      DongPageDesc: '上传 doc/docx/pptx/pdf/txt 文档，构建专属客服知识库并问答',
+      DongPageState: '已完成',
+    },
   ];
 
   const DongHomeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3l9 7.6"/><path d="M5 9.6V21h14V9.6"/><path d="M9.5 21v-6h5v6"/></svg>';
   const DongPageIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+  const DongChatIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h7M8.5 13h4"/></svg>';
+  const DongKbIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>';
+
+  // 根据文件名选择图标
+  function DongPickIcon(DongFile) {
+    if (DongFile === 'index.html') {
+      return DongHomeIcon;
+    }
+    if (DongFile === 'chat.html') {
+      return DongChatIcon;
+    }
+    if (DongFile === 'knowledge.html') {
+      return DongKbIcon;
+    }
+    return DongPageIcon;
+  }
 
   // 渲染页面导航卡片
   function DongRenderPages() {
@@ -28,7 +98,7 @@
     }
 
     DongPageList.innerHTML = DongPages.map(function (DongItem) {
-      const DongIcon = DongItem.DongPageFile === 'index.html' ? DongHomeIcon : DongPageIcon;
+      const DongIcon = DongPickIcon(DongItem.DongPageFile);
       return (
         '<li class="DongPageItem">' +
           '<a class="DongPageLink" href="' + DongItem.DongPageFile + '">' +

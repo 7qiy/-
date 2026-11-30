@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- 姓名：董琦媛 | 学号：24001010728 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品列表 | 闲鱼二手交易平台</title>
+  <link rel="stylesheet" href="css/DongCommon.css">
+</head>
+
+<body>
+  <div id="DongTopbar"></div>
+
+  <main class="DongContainer">
+    <!-- 轮播图 -->
+    <div class="DongCarousel" id="DongCarousel">
+      <div class="DongCarouselSlide DongSlide1">
+        <div class="DongCarouselText">
+          <h2>让闲置游起来</h2>
+          <p>个人闲置 · 低价好物 · 同城交易</p>
+        </div>
+      </div>
+      <div class="DongCarouselSlide DongSlide2">
+        <div class="DongCarouselText">
+          <h2>手机数码专场</h2>
+          <p>iPhone / 平板 / 手环 · 成色好价更低</p>
+        </div>
+      </div>
+      <div class="DongCarouselSlide DongSlide3">
+        <div class="DongCarouselText">
+          <h2>家居家电焕新</h2>
+          <p>搬家急出 · 包安装 · 制冷强劲</p>
+        </div>
+      </div>
+      <div class="DongCarouselDots" id="DongCarouselDots"></div>
+    </div>
+
+    <h1 class="DongPageTitle">全部闲置商品</h1>
+
+    <div class="DongCategoryTabs" id="DongCategoryTabs"></div>
+
+    <div class="DongGoodsGrid" id="DongGoodsGrid">
+      <p style="grid-column:1/-1;text-align:center;color:#999;">加载中…</p>
+    </div>
+
+    <div class="DongPagination" id="DongPagination"></div>
+  </main>
+
+  <footer id="DongFooter"></footer>
+
+  <script src="js/DongCommon.js"></script>
+  <script src="js/DongList.js"></script>
+</body>
+
+</html>
