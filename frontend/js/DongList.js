@@ -105,9 +105,12 @@
     }
 
     DongGridEl.innerHTML = DongList.map(function (DongG) {
+      const DongImg = DongG.DongImage
+        ? '<img src="' + DongG.DongImage + '" alt="' + DongG.DongTitle + '" style="width:100%;height:160px;object-fit:cover;">'
+        : '<div class="DongGoodsImg">' + (DongEmojiMap[DongG.DongCategoryName] || '📦') + '</div>';
       return (
         '<div class="DongGoodsCard DongAnimateFadeIn" onclick="location.href=\'detail.html?id=' + DongG.DongId + '\'">' +
-          '<div class="DongGoodsImg">' + (DongEmojiMap[DongG.DongCategoryName] || '📦') + '</div>' +
+          DongImg +
           '<div class="DongGoodsBody">' +
             '<div class="DongGoodsTitle">' + DongG.DongTitle + '</div>' +
             '<div class="DongGoodsPrice">¥' + DongG.DongPrice +

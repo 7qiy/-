@@ -36,7 +36,11 @@
     document.title = DongG.DongTitle + ' | 闲鱼二手交易平台';
 
     DongWrap.innerHTML =
-      '<div class="DongDetailImg">' + (DongEmojiMap[DongG.DongCategoryName] || '📦') + '</div>' +
+      '<div class="DongDetailImg">' +
+        (DongG.DongImage
+          ? '<img src="' + DongG.DongImage + '" alt="' + DongG.DongTitle + '" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">'
+          : (DongEmojiMap[DongG.DongCategoryName] || '📦')) +
+      '</div>' +
       '<div>' +
         '<h1 class="DongDetailTitle">' + DongG.DongTitle + '</h1>' +
         '<div class="DongDetailPrice">¥' + DongG.DongPrice +
@@ -52,9 +56,12 @@
     // 相关推荐
     const DongList = DongResult.data.DongRelated || [];
     DongRelatedGrid.innerHTML = DongList.map(function (DongR) {
+      const DongImg = DongR.DongImage
+        ? '<img src="' + DongR.DongImage + '" alt="' + DongR.DongTitle + '" style="width:100%;height:160px;object-fit:cover;">'
+        : '<div class="DongGoodsImg">📦</div>';
       return (
         '<div class="DongGoodsCard" onclick="location.href=\'detail.html?id=' + DongR.DongId + '\'">' +
-          '<div class="DongGoodsImg">📦</div>' +
+          DongImg +
           '<div class="DongGoodsBody">' +
             '<div class="DongGoodsTitle">' + DongR.DongTitle + '</div>' +
             '<div class="DongGoodsPrice">¥' + DongR.DongPrice + '</div>' +
